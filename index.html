@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan 2027 - Cyber-Islamic Timeline</title>
+    <style>
+        /* ============================================
+           RESET & BASE VARIABLES
+           ============================================ */
+        :root {
+            --primary-blue: #0a0e27;
+            --secondary-blue: #1a1f3a;
+            --tertiary-blue: #2a2f4f;
+            --gold-accent: #ffd700;
+            --gold-glow: #ffed4e;
+            --text-primary: #ffffff;
+            --text-secondary: #c0c0c0;
+            --border-radius: 12px;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow-glow: 0 0 20px rgba(255, 215, 0, 0.3);
+            --shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--primary-blue) 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           MAIN CONTAINER & LAYOUT
+           ============================================ */
+        body {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 24px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ============================================
+           SECTION 1: SMART STOPWATCH
+           ============================================ */
+        #stopwatch-section {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--tertiary-blue));
+            border-radius: var(--border-radius);
+            padding: 32px 24px;
+            text-align: center;
+            border: 2px solid var(--gold-accent);
+            box-shadow: var(--shadow-glow), var(--shadow-heavy);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: var(--shadow-glow), var(--shadow-heavy);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 215, 0, 0.5), var(--shadow-heavy);
+            }
+        }
+
+        #stopwatch-section h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        #stopwatch-state {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold-glow);
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(255, 237, 74, 0.5);
+        }
+
+        #stopwatch-display {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            font-variant-numeric: tabular-nums;
+            color: var(--gold-accent);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            #stopwatch-section {
+                padding: 24px 16px;
+            }
+
+            #stopwatch-display {
+                font-size: 32px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* ============================================
+           SECTION 2: CALENDAR & PRAYER GRID
+           ============================================ */
+        #calendar-section {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--tertiary-blue));
+            border-radius: var(--border-radius);
+            padding: 32px 24px;
+            border: 2px solid var(--gold-accent);
+            box-shadow: var(--shadow-glow), var(--shadow-heavy);
+        }
+
+        #calendar-section h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .calendar-month-header {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .calendar-day-labels {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .day-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            padding: 8px 4px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            perspective: 1000px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+
+        .calendar-cell {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.8), rgba(42, 47, 79, 0.8));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 11px;
+            transition: var(--transition-smooth);
+            transform-style: preserve-3d;
+            min-width: 100px;
+        }
+
+        .calendar-cell:hover {
+            border-color: var(--gold-accent);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 237, 74, 0.1));
+            transform: rotateX(15deg) rotateY(-10deg) translateZ(20px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .cell-date {
+            font-weight: 700;
+            color: var(--gold-accent);
+            font-size: 14px;
+        }
+
+        .cell-prayer-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+
+        .cell-prayer-label {
+            font-weight: 600;
+            color: var(--gold-accent);
+        }
+
+        .cell-prayer-time {
+            color: var(--text-secondary);
+        }
+
+        .calendar-loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .calendar-error {
+            text-align: center;
+            padding: 40px;
+            color: #ff6b6b;
+        }
+
+        @media (max-width: 768px) {
+            #calendar-section {
+                padding: 24px 16px;
+            }
+
+            .calendar-grid {
+                gap: 6px;
+            }
+
+            .calendar-cell {
+                min-width: 80px;
+                padding: 6px;
+                font-size: 10px;
+            }
+
+            .cell-date {
+                font-size: 12px;
+            }
+
+            .cell-prayer-row {
+                font-size: 9px;
+            }
+        }
+
+        /* ============================================
+           SECTION 3: RESOURCES GRID
+           ============================================ */
+        #resources-section {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--tertiary-blue));
+            border-radius: var(--border-radius);
+            padding: 32px 24px;
+            border: 2px solid var(--gold-accent);
+            box-shadow: var(--shadow-glow), var(--shadow-heavy);
+        }
+
+        #resources-section h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .resource-card {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1.5px solid rgba(255, 215, 0, 0.3);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .resource-card:hover {
+            border-color: var(--gold-accent);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.05);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .resource-card:hover::before {
+            opacity: 1;
+        }
+
+        .resource-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--gold-accent);
+            display: block;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .resource-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-accent), var(--gold-glow));
+            color: var(--primary-blue);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .resource-link:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            #resources-section {
+                padding: 24px 16px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-card {
+                padding: 20px;
+            }
+
+            .resource-icon {
+                font-size: 40px;
+            }
+        }
+
+        /* ============================================
+           UTILITY & ACCESSIBILITY
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SECTION 1: SMART STOPWATCH -->
+        <section id="stopwatch-section">
+            <h2>Ramadan Timeline</h2>
+            <div id="stopwatch-state">Initializing...</div>
+            <div id="stopwatch-display">00:00:00</div>
+        </section>
+
+        <!-- SECTION 2: CALENDAR & PRAYER GRID -->
+        <section id="calendar-section">
+            <h2>Prayer Schedule</h2>
+            <div class="calendar-month-header" id="calendar-month-header">Loading...</div>
+            <div class="calendar-day-labels">
+                <div class="day-label">Sun</div>
+                <div class="day-label">Mon</div>
+                <div class="day-label">Tue</div>
+                <div class="day-label">Wed</div>
+                <div class="day-label">Thu</div>
+                <div class="day-label">Fri</div>
+                <div class="day-label">Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid">
+                <div class="calendar-loading">Loading prayer times...</div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RESOURCES GRID -->
+        <section id="resources-section">
+            <h2>Resources & Community</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <span class="resource-icon">📸</span>
+                    <div class="resource-title">Photos</div>
+                    <a href="https://sites.google.com/view/ramadan-2027-photos/home" target="_blank" rel="noopener noreferrer" class="resource-link">View Gallery</a>
+                </div>
+                <div class="resource-card">
+                    <span class="resource-icon">💬</span>
+                    <div class="resource-title">Telegram</div>
+                    <a href="https://t.me/+7s-wBPAZYFZjMTA9" target="_blank" rel="noopener noreferrer" class="resource-link">Join Chat</a>
+                </div>
+                <div class="resource-card">
+                    <span class="resource-icon">🎥</span>
+                    <div class="resource-title">Videos</div>
+                    <a href="https://youtube.com/playlist?list=PLr93RKD_mqqSMGJR2pC-k-rsz-5UgfzML&si=DQh9qtXVOZofdo9n" target="_blank" rel="noopener noreferrer" class="resource-link">Watch Now</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /**
+         * ============================================
+         * RAMADAN 2027 CYBER-ISLAMIC APPLICATION
+         * Production-Ready Single-File Application
+         * ============================================
+         */
+
+        // ============================================
+        // CONFIGURATION & CONSTANTS
+        // ============================================
+        const CONFIG = {
+            TIMEZONE: 'Asia/Dhaka',
+            RAMADAN_START: new Date('2027-02-09').getTime(),
+            RAMADAN_END: new Date('2027-03-11').getTime(),
+            PRAYER_CACHE_KEY: 'ramadan_prayer_cache',
+            PRAYER_CACHE_DURATION: 24 * 60 * 60 * 1000, // 24 hours
+            API_ENDPOINT: 'https://api.aladhan.com/v1/calendarByCity/2027/2?city=Dhaka&country=Bangladesh&method=2'
+        };
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        /**
+         * Get current time in Asia/Dhaka timezone
+         */
+        function getDhakaTime() {
+            return new Date(new Date().toLocaleString('en-US', { timeZone: CONFIG.TIMEZONE }));
+        }
+
+        /**
+         * Get current Unix timestamp in Dhaka timezone
+         */
+        function getDhakaTimestamp() {
+            return getDhakaTime().getTime();
+        }
+
+        /**
+         * Format time with leading zeros
+         */
+        function padZero(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        /**
+         * Calculate time difference and return formatted countdown/countup
+         */
+        function calculateTimeDifference(targetTime, isCountdown = true) {
+            const now = getDhakaTimestamp();
+            let diffMs = isCountdown ? targetTime - now : now - targetTime;
+
+            if (diffMs < 0 && isCountdown) diffMs = 0;
+
+            const seconds = Math.floor((diffMs / 1000) % 60);
+            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            return { days, hours, minutes, seconds, diffMs };
+        }
+
+        /**
+         * Format countdown display
+         */
+        function formatCountdown(days, hours, minutes, seconds) {
+            if (days > 0) {
+                return `${padZero(Math.floor(days / 10))}${padZero(days % 10)}:${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)}`;
+            }
+            return `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)}`;
+        }
+
+        /**
+         * Format infinite countup display
+         */
+        function formatInfiniteCountup(days) {
+            const years = Math.floor(days / 365);
+            const months = Math.floor((days % 365) / 30);
+            const remainingDays = days % 30;
+
+            return {
+                display: `${padZero(years)} | ${padZero(months)} | ${padZero(remainingDays)}`,
+                years,
+                months,
+                days: remainingDays
+            };
+        }
+
+        // ============================================
+        // SECTION 1: SMART STOPWATCH
+        // ============================================
+
+        const stopwatchState = {
+            currentState: null,
+            animationId: null
+        };
+
+        /**
+         * Determine stopwatch state based on current date
+         */
+        function getStopwatchState() {
+            const now = getDhakaTimestamp();
+
+            if (now < CONFIG.RAMADAN_START) {
+                return 'PRE_RAMADAN';
+            } else if (now >= CONFIG.RAMADAN_START && now <= CONFIG.RAMADAN_END) {
+                return 'DURING_RAMADAN';
+            } else {
+                return 'POST_RAMADAN';
+            }
+        }
+
+        /**
+         * Update stopwatch display using requestAnimationFrame
+         */
+        function updateStopwatch() {
+            const currentState = getStopwatchState();
+            const stateEl = document.getElementById('stopwatch-state');
+            const displayEl = document.getElementById('stopwatch-display');
+
+            let stateText = '';
+            let displayText = '';
+
+            if (currentState === 'PRE_RAMADAN') {
+                stateText = 'Countdown to Ramadan';
+                const { days, hours, minutes, seconds } = calculateTimeDifference(CONFIG.RAMADAN_START, true);
+                displayText = formatCountdown(days, hours, minutes, seconds);
+            } else if (currentState === 'DURING_RAMADAN') {
+                stateText = 'Ramadan Countdown';
+                const now = getDhakaTimestamp();
+                const daysIntoRamadan = Math.ceil((now - CONFIG.RAMADAN_START) / (1000 * 60 * 60 * 24));
+                const remainingDays = 30 - daysIntoRamadan;
+                const { hours, minutes, seconds } = calculateTimeDifference(CONFIG.RAMADAN_END, true);
+                displayText = formatCountdown(remainingDays, hours, minutes, seconds);
+            } else {
+                stateText = 'Time Since Ramadan Ended';
+                const { days, hours, minutes, seconds } = calculateTimeDifference(CONFIG.RAMADAN_END, false);
+                const countup = formatInfiniteCountup(days);
+                displayText = `${padZero(countup.years)} | ${padZero(countup.months)} | ${padZero(countup.days)} | ${padZero(hours)} | ${padZero(minutes)} | ${padZero(seconds)}`;
+            }
+
+            stateEl.textContent = stateText;
+            displayEl.textContent = displayText;
+
+            // Schedule next update with requestAnimationFrame
+            stopwatchState.animationId = requestAnimationFrame(updateStopwatch);
+        }
+
+        // ============================================
+        // SECTION 2: CALENDAR & PRAYER TIMES
+        // ============================================
+
+        const calendarState = {
+            prayerData: null,
+            loading: false
+        };
+
+        /**
+         * Fetch prayer times from API with caching
+         */
+        async function fetchPrayerTimes() {
+            // Check cache first
+            const cached = localStorage.getItem(CONFIG.PRAYER_CACHE_KEY);
+            if (cached) {
+                const { data, timestamp } = JSON.parse(cached);
+                if (Date.now() - timestamp < CONFIG.PRAYER_CACHE_DURATION) {
+                    return data;
+                }
+            }
+
+            try {
+                calendarState.loading = true;
+                const response = await fetch(CONFIG.API_ENDPOINT);
+                if (!response.ok) throw new Error(`API error: ${response.status}`);
+
+                const json = await response.json();
+                const data = json.data;
+
+                // Cache the response
+                localStorage.setItem(CONFIG.PRAYER_CACHE_KEY, JSON.stringify({
+                    data,
+                    timestamp: Date.now()
+                }));
+
+                calendarState.loading = false;
+                return data;
+            } catch (error) {
+                calendarState.loading = false;
+                console.error('Error fetching prayer times:', error);
+                return null;
+            }
+        }
+
+        /**
+         * Parse time string (HH:MM) to minutes since midnight
+         */
+        function parseTimeToMinutes(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+
+        /**
+         * Render calendar grid with prayer times
+         */
+        function renderCalendar(prayerData) {
+            const calendarGrid = document.getElementById('calendar-grid');
+            const monthHeader = document.getElementById('calendar-month-header');
+
+            if (!prayerData || prayerData.length === 0) {
+                calendarGrid.innerHTML = '<div class="calendar-error">Unable to load prayer times. Please try again.</div>';
+                return;
+            }
+
+            // Set month/year header
+            const firstDate = new Date(prayerData[0].date.gregorian.date);
+            monthHeader.textContent = firstDate.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: CONFIG.TIMEZONE });
+
+            // Get first day of month
+            const firstDay = new Date(firstDate.getFullYear(), firstDate.getMonth(), 1).getDay();
+
+            // Render grid
+            let gridHTML = '';
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                gridHTML += '<div class="calendar-cell" style="visibility: hidden;"></div>';
+            }
+
+            // Render each day
+            prayerData.forEach((dayData, index) => {
+                const dateObj = dayData.date.gregorian;
+                const date = dateObj.date;
+                const timings = dayData.timings;
+
+                // Extract Sehri (Fajr) and Iftar (Maghrib)
+                const sehri = timings.Fajr ? timings.Fajr.split(' ')[0] : 'N/A';
+                const iftar = timings.Maghrib ? timings.Maghrib.split(' ')[0] : 'N/A';
+
+                gridHTML += `
+                    <div class="calendar-cell">
+                        <div class="cell-date">${date}</div>
+                        <div class="cell-prayer-row">
+                            <span class="cell-prayer-label">Sehri:</span>
+                            <span class="cell-prayer-time">${sehri}</span>
+                        </div>
+                        <div class="cell-prayer-row">
+                            <span class="cell-prayer-label">Iftar:</span>
+                            <span class="cell-prayer-time">${iftar}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            calendarGrid.innerHTML = gridHTML;
+        }
+
+        /**
+         * Initialize calendar on load
+         */
+        async function initializeCalendar() {
+            const prayerData = await fetchPrayerTimes();
+            if (prayerData) {
+                renderCalendar(prayerData);
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        /**
+         * Initialize application
+         */
+        function initializeApp() {
+            // Start stopwatch animation loop
+            updateStopwatch();
+
+            // Load calendar data
+            initializeCalendar();
+        }
+
+        // ============================================
+        // STARTUP
+        // ============================================
+
+        // Start app when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (stopwatchState.animationId) {
+                cancelAnimationFrame(stopwatchState.animationId);
+            }
+        });
+    </script>
+</body>
+</html>
